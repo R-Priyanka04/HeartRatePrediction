@@ -32,12 +32,12 @@ class Camera:
         # Camera resolution
         self.cap.set(
             cv2.CAP_PROP_FRAME_WIDTH,
-            640
+            480
         )
 
         self.cap.set(
             cv2.CAP_PROP_FRAME_HEIGHT,
-            480
+            360
         )
 
         # Give camera time to initialize

@@ -1,0 +1,13 @@
+recording,reference_bpm,method,estimated_bpm,absolute_error_bpm,within_2_bpm
+validation_rgb_live_roi.csv,96.0,Green,95.45878080344896,0.5412191965510402,True
+validation_rgb_live_roi.csv,96.0,CHROM,93.37164980774641,2.628350192253592,False
+validation_rgb_live_roi.csv,96.0,POS,64.15181586791047,31.84818413208953,False
+validation_rgb_live_roi_01.csv,89.0,Green,57.865680495498395,31.134319504501605,False
+validation_rgb_live_roi_01.csv,89.0,CHROM,60.82472097538184,28.175279024618163,False
+validation_rgb_live_roi_01.csv,89.0,POS,60.82472097538184,28.175279024618163,False
+validation_rgb_live_roi_02.csv,93.0,Green,58.07470050184534,34.92529949815466,False
+validation_rgb_live_roi_02.csv,93.0,CHROM,74.32244279725765,18.67755720274235,False
+validation_rgb_live_roi_02.csv,93.0,POS,66.41813573462463,26.581864265375373,False
+validation_rgb_live_roi_03.csv,108.0,Green,54.13045688244899,53.86954311755101,False
+validation_rgb_live_roi_03.csv,108.0,CHROM,68.73360245114212,39.26639754885788,False
+validation_rgb_live_roi_03.csv,108.0,POS,52.263889403743846,55.736110596256154,False

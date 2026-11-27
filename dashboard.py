@@ -7,7 +7,11 @@ import streamlit as st
 
 from src.camera import Camera
 from src.face_detection import FaceDetector
-from src.signal_processing import estimate_bpm, estimate_chrom_bpm
+from src.signal_processing import (
+    estimate_bpm,
+    estimate_chrom_bpm,
+    resample_rppg_window,
+)
 
 
 # ============================================================
@@ -3871,18 +3875,32 @@ if st.session_state.running:
 
             try:
 
-                estimated_bpm = (
-                    estimate_bpm(
-                        st.session_state.signal_buffer,
-                        st.session_state.actual_fps
-                    )
+                # Welch PSD requires uniformly spaced samples. ROI loss can
+                # make the collected timestamps irregular, so resample using
+                # the recorded timestamps before estimating either method.
+                uniform_green, uniform_rgb, uniform_fps = resample_rppg_window(
+                    st.session_state.signal_buffer,
+                    st.session_state.timestamp_buffer,
+                    st.session_state.rgb_buffer,
                 )
 
-                # Experimental CHROM comparison; green remains the live estimate.
-                chrom_bpm = estimate_chrom_bpm(
-                    st.session_state.rgb_buffer,
-                    st.session_state.actual_fps
-                )
+                if uniform_green is None or uniform_fps is None:
+                    estimated_bpm = None
+                    chrom_bpm = None
+                    print(
+                        "RPPG window rejected: insufficient samples or excessive timestamp gap"
+                    )
+                else:
+                    estimated_bpm = estimate_bpm(
+                        uniform_green,
+                        uniform_fps,
+                    )
+
+                    # CHROM remains experimental; compare on the same resampled window.
+                    chrom_bpm = estimate_chrom_bpm(
+                        uniform_rgb,
+                        uniform_fps,
+                    )
 
                 if chrom_bpm is not None:
                     print(
